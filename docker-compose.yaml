@@ -1,0 +1,36 @@
+version: "3.9"
+
+services:
+  # Analytics API
+  analytics-api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: analytics_api
+    restart: unless-stopped
+    environment:
+      DB_HOST: bb_mysql
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: root_password
+      DB_NAME: morrisons_db
+    ports:
+      - "8000:8000"
+    networks:
+      - big-basket-scrapy_default
+
+  # Streamlit Dashboard
+  dashboard:
+    build:
+      context: ./dashboard
+      dockerfile: Dockerfile
+    container_name: analytics_dashboard
+    restart: unless-stopped
+    ports:
+      - "8501:8501"
+    networks:
+      - big-basket-scrapy_default
+
+networks:
+  big-basket-scrapy_default:
+    external: true
